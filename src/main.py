@@ -229,9 +229,7 @@ def is_inside_panel(position):
 
     x, y = position
 
-    return (
-        PANEL_X <= x <= PANEL_X + PANEL_WIDTH and PANEL_Y <= y <= PANEL_Y + PANEL_HEIGHT
-    )
+    return (PANEL_X <= x <= PANEL_X + PANEL_WIDTH and PANEL_Y <= y <= PANEL_Y + PANEL_HEIGHT)
 
 
 # -------------------------------
@@ -364,37 +362,18 @@ def draw_all_strokes(image):
 def draw_tool_panel(image):
 
     # Draw panel background
-    cv2.rectangle(
-        image,
-        (PANEL_X, PANEL_Y),
-        (PANEL_X + PANEL_WIDTH, PANEL_Y + PANEL_HEIGHT),
-        (35, 35, 35),
-        -1,
-    )
+    cv2.rectangle(image,(PANEL_X, PANEL_Y),(PANEL_X + PANEL_WIDTH, PANEL_Y + PANEL_HEIGHT),(35, 35, 35),-1,)
 
-    cv2.rectangle(
-        image,
-        (PANEL_X, PANEL_Y),
-        (PANEL_X + PANEL_WIDTH, PANEL_Y + PANEL_HEIGHT),
-        WHITE,
-        2,
-    )
+    cv2.rectangle(image,(PANEL_X, PANEL_Y),(PANEL_X + PANEL_WIDTH, PANEL_Y + PANEL_HEIGHT),WHITE,2,)
 
-    cv2.putText(
-        image, "DRAWING TOOLS", (35, 48), cv2.FONT_HERSHEY_SIMPLEX, 0.55, WHITE, 1
-    )
+    cv2.putText(image, "DRAWING TOOLS", (35, 48), cv2.FONT_HERSHEY_SIMPLEX, 0.55, WHITE, 1)
 
     # Draw color buttons
     for color_name, center in COLOR_BUTTONS.items():
-
         color = COLORS[color_name]
-
         cv2.circle(image, center, BUTTON_RADIUS, color, -1)
-
         if np.array_equal(color, current_color):
-
             cv2.circle(image, center, BUTTON_RADIUS + 4, WHITE, 2)
-
     # Draw thickness buttons
     for center, symbol in [(PLUS_BUTTON, "+"), (MINUS_BUTTON, "-")]:
 
@@ -402,41 +381,17 @@ def draw_tool_panel(image):
 
         cv2.circle(image, center, BUTTON_RADIUS, WHITE, 1)
 
-        cv2.putText(
-            image,
-            symbol,
-            (center[0] - 9, center[1] + 9),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.8,
-            WHITE,
-            2,
-        )
+        cv2.putText(image,symbol,(center[0] - 9, center[1] + 9),cv2.FONT_HERSHEY_SIMPLEX,0.8,WHITE,2,)
 
     # Show current thickness
-    cv2.putText(
-        image,
-        f"Size: {current_thickness}",
-        (35, 145),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.45,
-        WHITE,
-        1,
-    )
+    cv2.putText(image,f"Size: {current_thickness}",(35, 145),cv2.FONT_HERSHEY_SIMPLEX,0.45,WHITE,1)
 
     # Show selection progress
     if hover_target is not None:
 
         progress = min(hover_frames / TOOL_HOLD_FRAMES, 1.0)
 
-        cv2.putText(
-            image,
-            f"Select: {int(progress * 100)}%",
-            (175, 145),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.4,
-            GREEN,
-            1,
-        )
+        cv2.putText(image,f"Select: {int(progress * 100)}%",(175, 145),cv2.FONT_HERSHEY_SIMPLEX,0.4,GREEN,1,)
 
 
 # -------------------------------
@@ -486,16 +441,10 @@ while cap.isOpened():
 
     if results.multi_hand_landmarks:
 
-        for hand_landmarks, handedness in zip(
-            results.multi_hand_landmarks, results.multi_handedness
-        ):
-
+        for hand_landmarks, handedness in zip(results.multi_hand_landmarks, results.multi_handedness):
             label = handedness.classification[0].label
-
             raw_landmarks = [[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark]
-
             landmarks = smooth_landmarks(label, raw_landmarks)
-
             detected_hands[label] = landmarks
 
     # ---------------------------
@@ -557,9 +506,7 @@ while cap.isOpened():
         index_tip = right_hand[8]
 
         # Calculate pinch distance
-        pinch_distance = math.hypot(
-            thumb_tip[0] - index_tip[0], thumb_tip[1] - index_tip[1]
-        )
+        pinch_distance = math.hypot(thumb_tip[0] - index_tip[0], thumb_tip[1] - index_tip[1])
 
         # Detect pinch gesture
         if not pinching:
@@ -706,15 +653,7 @@ while cap.isOpened():
         2,
     )
 
-    cv2.putText(
-        canvas,
-        "Q: Quit | C: Clear",
-        (30, HEIGHT - 25),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.7,
-        WHITE,
-        2,
-    )
+    cv2.putText(canvas,"Q: Quit | C: Clear",(30, HEIGHT - 25),cv2.FONT_HERSHEY_SIMPLEX,0.7,WHITE,2,)
 
     # Show output
     cv2.imshow("Air Drawing - Two Hand Control", canvas)
